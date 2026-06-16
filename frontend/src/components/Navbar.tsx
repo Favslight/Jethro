@@ -32,7 +32,7 @@ export default function Navbar() {
           <Link href="/" className="flex min-w-0 items-center gap-3" onClick={() => setIsOpen(false)}>
             <span className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-sm border border-white/60 bg-white shadow-sm dark:border-white/10 dark:bg-white/10">
               <Image
-                src="/jethro-portrait.jpg"
+                src="/jethro-boss.jpg"
                 alt="Jethro Mark Da'ar"
                 fill
                 sizes="40px"

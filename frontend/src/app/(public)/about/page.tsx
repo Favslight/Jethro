@@ -57,7 +57,7 @@ export default function AboutPage() {
             <div className="mx-auto max-w-sm rounded-sm border border-white/15 bg-white/10 p-2 shadow-2xl shadow-black/25 backdrop-blur-md">
               <div className="relative aspect-[3/4] overflow-hidden rounded-sm bg-white/10">
                 <Image
-                  src="/jethro-portrait.jpg"
+                  src="/jethro-boss.jpg"
                   alt="Portrait of Jethro Mark Da'ar"
                   fill
                   priority

@@ -97,7 +97,7 @@ export default function AdminLayout({
           <Link href="/admin/dashboard" className="flex items-center gap-3">
             <div className="relative h-9 w-9 overflow-hidden rounded-sm border border-gold-200/20 bg-white/10">
               <Image
-                src="/jethro-portrait.jpg"
+                src="/jethro-boss.jpg"
                 alt="Jethro Mark Da'ar"
                 fill
                 sizes="36px"
@@ -158,7 +158,7 @@ export default function AdminLayout({
           <Link href="/admin/dashboard" className="flex items-center gap-2">
             <div className="relative h-8 w-8 overflow-hidden rounded-sm border border-gold-200/20 bg-white/10">
               <Image
-                src="/jethro-portrait.jpg"
+                src="/jethro-boss.jpg"
                 alt="Jethro Mark Da'ar"
                 fill
                 sizes="32px"
