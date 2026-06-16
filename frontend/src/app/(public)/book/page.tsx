@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { api } from '../../../lib/api';
+import { toDateKey } from '../../../lib/dates';
 import { Calendar, Clock, User, Mail, Phone, Briefcase, MessageSquare, Clipboard, CheckCircle, ArrowRight, Loader2 } from 'lucide-react';
 
 const STANDARD_TIME_SLOTS = [
@@ -126,7 +127,7 @@ export default function BookAppointmentPage() {
   const getMinDateString = () => {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
-    return tomorrow.toISOString().split('T')[0];
+    return toDateKey(tomorrow);
   };
 
   // Show Success Screen
@@ -159,7 +160,7 @@ export default function BookAppointmentPage() {
           </div>
 
           <div className="text-xs text-gray-400 bg-slate-50 p-4 border border-gray-100 rounded-sm leading-relaxed text-left space-y-2">
-            <p className="font-semibold text-navy-900">⚠️ Important Notice:</p>
+            <p className="font-semibold text-navy-900">Important Notice:</p>
             <p>Please copy and save this Booking ID. You will need it to track your schedule status, review meeting details, or view rescheduling coordinates.</p>
             <p>A confirmation email containing this information has been dispatched to <span className="font-medium text-slate-700">{formData.visitor_email}</span>.</p>
           </div>
@@ -334,7 +335,7 @@ export default function BookAppointmentPage() {
                   className="w-full px-4 py-2.5 bg-slate-50 border border-gray-200 rounded-sm text-sm focus:outline-none focus:border-gold-500 transition-executive"
                 />
                 {formData.preferred_date && isDateBlocked(formData.preferred_date) && (
-                  <p className="text-xs text-red-600 font-semibold mt-1">⚠️ This entire date is currently blocked/unavailable.</p>
+                  <p className="text-xs text-red-600 font-semibold mt-1">This entire date is currently blocked/unavailable.</p>
                 )}
               </div>
 

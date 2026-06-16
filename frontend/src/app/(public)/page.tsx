@@ -196,17 +196,17 @@ export default function LandingPage() {
               <div className="rounded-sm border border-white/10 bg-white/8 p-5 backdrop-blur-md">
                 <MapPin className="h-5 w-5 text-gold-100" />
                 <p className="mt-4 text-sm font-semibold">Office Location</p>
-                <p className="mt-2 text-xs leading-5 text-white/62">Opposite Peace Island, Kwang Rayfield, Jos</p>
+                <p className="mt-2 text-xs leading-5 text-white/80">Opposite Peace Island, Kwang Rayfield, Jos</p>
               </div>
               <div className="rounded-sm border border-white/10 bg-white/8 p-5 backdrop-blur-md">
                 <Phone className="h-5 w-5 text-gold-100" />
                 <p className="mt-4 text-sm font-semibold">Direct Dial</p>
-                <p className="mt-2 text-xs leading-5 text-white/62">+1 (555) 890-4821</p>
+                <p className="mt-2 text-xs leading-5 text-white/80">+1 (555) 890-4821</p>
               </div>
               <div className="rounded-sm border border-white/10 bg-white/8 p-5 backdrop-blur-md">
                 <Mail className="h-5 w-5 text-gold-100" />
                 <p className="mt-4 text-sm font-semibold">Secure Email</p>
-                <p className="mt-2 text-xs leading-5 text-white/62">cbrillianceai@gmail.com</p>
+                <p className="mt-2 text-xs leading-5 text-white/80">cbrillianceai@gmail.com</p>
               </div>
             </div>
 

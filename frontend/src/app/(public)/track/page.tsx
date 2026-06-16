@@ -3,6 +3,7 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { api } from '../../../lib/api';
+import { formatDateOnly } from '../../../lib/dates';
 import { Search, Mail, ShieldCheck, Calendar, Clock, Loader2, ArrowLeft, RefreshCw, AlertCircle } from 'lucide-react';
 
 function TrackContent() {
@@ -268,7 +269,7 @@ function TrackContent() {
                     Your request is in queue. Jethro's executive staff will review the requested date and time details. You will receive an email once approved or rescheduled.
                   </p>
                   <div className="space-y-1 text-xs font-mono text-amber-700">
-                    <p className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /> Preferred Date: {appointment.preferred_date.split('T')[0]}</p>
+                    <p className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /> Preferred Date: {formatDateOnly(appointment.preferred_date)}</p>
                     <p className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> Preferred Slot: {appointment.preferred_time_slot}</p>
                   </div>
                 </div>
@@ -277,10 +278,10 @@ function TrackContent() {
               {(appointment.status.toUpperCase() === 'APPROVED' || appointment.status.toUpperCase() === 'COMPLETED') && (
                 <div className="space-y-3 p-4 bg-green-50/50 border border-green-200/50 rounded-sm">
                   <p className="text-xs text-green-800 leading-relaxed font-semibold">
-                    ✓ Your meeting has been confirmed! Please find coordinates below:
+                    Your meeting has been confirmed. Please find coordinates below:
                   </p>
                   <div className="space-y-1 text-xs font-mono text-green-700">
-                    <p className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /> Confirmed Date: {appointment.approved_date ? appointment.approved_date.split('T')[0] : appointment.preferred_date.split('T')[0]}</p>
+                    <p className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /> Confirmed Date: {appointment.approved_date ? formatDateOnly(appointment.approved_date) : formatDateOnly(appointment.preferred_date)}</p>
                     <p className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> Confirmed Slot: {appointment.approved_time_slot || appointment.preferred_time_slot}</p>
                   </div>
                 </div>
@@ -289,10 +290,10 @@ function TrackContent() {
               {appointment.status.toUpperCase() === 'RESCHEDULED' && (
                 <div className="space-y-3 p-4 bg-blue-50/50 border border-blue-200/50 rounded-sm">
                   <p className="text-xs text-blue-800 leading-relaxed">
-                    ⚠️ The administrative desk has rescheduled your slot. Please note the updated details below:
+                    The administrative desk has rescheduled your slot. Please note the updated details below:
                   </p>
                   <div className="space-y-1 text-xs font-mono text-blue-700">
-                    <p className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /> New Scheduled Date: {appointment.approved_date.split('T')[0]}</p>
+                    <p className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /> New Scheduled Date: {formatDateOnly(appointment.approved_date)}</p>
                     <p className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> New Scheduled Slot: {appointment.approved_time_slot}</p>
                   </div>
                 </div>

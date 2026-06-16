@@ -1,6 +1,7 @@
 import { FastifyRequest, FastifyReply } from 'fastify';
 import { z } from 'zod';
 import { query } from '../../database/db';
+import { formatDateOnly } from '../utils/dates';
 
 const calendarQuerySchema = z.object({
   start: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Start date must be YYYY-MM-DD'),
@@ -98,20 +99,20 @@ export const getDashboardCalendar = async (request: FastifyRequest, reply: Fasti
       visitorName: row.visitor_name,
       visitorEmail: row.visitor_email,
       status: row.status,
-      date: (row.status === 'PENDING' ? row.preferred_date : (row.approved_date || row.preferred_date)).toISOString().split('T')[0],
+      date: formatDateOnly(row.status === 'PENDING' ? row.preferred_date : (row.approved_date || row.preferred_date)),
       timeSlot: row.status === 'PENDING' ? row.preferred_time_slot : (row.approved_time_slot || row.preferred_time_slot),
       categoryName: row.category_name,
     }));
 
     const blockedDates = blockedDatesRes.rows.map(row => ({
       id: row.id,
-      date: row.blocked_date.toISOString().split('T')[0],
+      date: formatDateOnly(row.blocked_date),
       reason: row.reason,
     }));
 
     const blockedTimeSlots = blockedSlotsRes.rows.map(row => ({
       id: row.id,
-      date: row.blocked_date.toISOString().split('T')[0],
+      date: formatDateOnly(row.blocked_date),
       timeSlot: row.time_slot,
       reason: row.reason,
     }));

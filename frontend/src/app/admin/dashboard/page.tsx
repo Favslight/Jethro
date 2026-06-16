@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { api } from '../../../lib/api';
+import { formatDateOnly } from '../../../lib/dates';
 import { 
   Users, Inbox, CheckSquare, AlertTriangle, Calendar, XOctagon, Loader2, ArrowRight, RefreshCw, Clock
 } from 'lucide-react';
@@ -165,7 +166,7 @@ export default function AdminDashboardPage() {
                       <td className="py-3.5 text-gray-500">{item.category_name}</td>
                       <td className="py-3.5 text-gray-500">
                         <div className="space-y-0.5 font-mono text-[10px]">
-                          <p>{item.preferred_date.split('T')[0]}</p>
+                          <p>{formatDateOnly(item.preferred_date)}</p>
                           <p className="text-gray-400">{item.preferred_time_slot.split(' - ')[0]}</p>
                         </div>
                       </td>
@@ -204,7 +205,7 @@ export default function AdminDashboardPage() {
                 >
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-mono font-bold text-navy-900">{item.booking_id}</span>
-                    <span className="text-[10px] text-gray-400 font-mono">{item.preferred_date.split('T')[0]}</span>
+                    <span className="text-[10px] text-gray-500 font-mono">{formatDateOnly(item.preferred_date)}</span>
                   </div>
                   <div>
                     <h5 className="font-serif font-semibold text-navy-900 text-sm">{item.visitor_name}</h5>

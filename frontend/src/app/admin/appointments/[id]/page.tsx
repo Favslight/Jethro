@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { api } from '../../../../lib/api';
+import { formatDateOnly, toDateKey } from '../../../../lib/dates';
 import { 
   ArrowLeft, Calendar, Clock, User, Mail, Phone, Briefcase, MessageSquare, 
   CheckCircle, XCircle, RefreshCw, AlertTriangle, Loader2, Clipboard, Trash, History
@@ -200,7 +201,7 @@ export default function AdminAppointmentDetailPage() {
   const getMinDateString = () => {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
-    return tomorrow.toISOString().split('T')[0];
+    return toDateKey(tomorrow);
   };
 
   if (loading) {
@@ -296,7 +297,7 @@ export default function AdminAppointmentDetailPage() {
               </div>
               <div className="p-3 bg-slate-50 border border-slate-100 rounded-sm">
                 <span className="text-[9px] uppercase text-gray-400 font-bold">Preferred Time</span>
-                <p className="text-navy-900 mt-1">{appointment.preferred_date.split('T')[0]} @ {appointment.preferred_time_slot.split(' - ')[0]}</p>
+                <p className="text-navy-900 mt-1">{formatDateOnly(appointment.preferred_date)} @ {appointment.preferred_time_slot.split(' - ')[0]}</p>
               </div>
 
               {/* Approval status info */}
@@ -304,7 +305,7 @@ export default function AdminAppointmentDetailPage() {
                 <div className="p-3 bg-green-50/20 border border-green-100 rounded-sm sm:col-span-2">
                   <span className="text-[9px] uppercase text-green-600 font-bold">Approved Coordinates</span>
                   <p className="text-green-800 font-bold mt-1">
-                    {appointment.approved_date ? appointment.approved_date.split('T')[0] : appointment.preferred_date.split('T')[0]} @ {appointment.approved_time_slot || appointment.preferred_time_slot}
+                    {appointment.approved_date ? formatDateOnly(appointment.approved_date) : formatDateOnly(appointment.preferred_date)} @ {appointment.approved_time_slot || appointment.preferred_time_slot}
                   </p>
                 </div>
               )}
@@ -340,7 +341,7 @@ export default function AdminAppointmentDetailPage() {
                   <div key={record.id} className="flex items-center justify-between text-xs p-3 border border-slate-100 rounded-sm hover:bg-slate-50">
                     <div>
                       <span className="font-mono font-bold text-navy-900">{record.booking_id}</span>
-                      <p className="text-gray-400 font-mono text-[10px] mt-0.5">{record.preferred_date.split('T')[0]}</p>
+                      <p className="text-gray-500 font-mono text-[10px] mt-0.5">{formatDateOnly(record.preferred_date)}</p>
                     </div>
                     <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold border ${getStatusBadge(record.status)}`}>
                       {record.status}
@@ -394,7 +395,7 @@ export default function AdminAppointmentDetailPage() {
                   </p>
                   
                   <div className="p-4 bg-slate-50 border border-slate-100 rounded-sm font-mono text-xs space-y-1 text-slate-700">
-                    <p><span className="font-bold text-navy-900">Requested Date:</span> {appointment.preferred_date.split('T')[0]}</p>
+                    <p><span className="font-bold text-navy-900">Requested Date:</span> {formatDateOnly(appointment.preferred_date)}</p>
                     <p><span className="font-bold text-navy-900">Requested Slot:</span> {appointment.preferred_time_slot}</p>
                   </div>
 

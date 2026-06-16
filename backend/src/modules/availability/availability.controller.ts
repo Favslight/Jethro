@@ -2,6 +2,7 @@ import { FastifyRequest, FastifyReply } from 'fastify';
 import { z } from 'zod';
 import { query } from '../../database/db';
 import { logAdminAction } from '../utils/audit';
+import { formatDateOnly } from '../utils/dates';
 
 // Validation schemas
 const blockDateSchema = z.object({
@@ -34,12 +35,12 @@ export const getAvailability = async (request: FastifyRequest, reply: FastifyRep
       categories: categoriesRes.rows,
       blockedDates: blockedDatesRes.rows.map(row => ({
         id: row.id,
-        date: row.blocked_date.toISOString().split('T')[0],
+        date: formatDateOnly(row.blocked_date),
         reason: row.reason,
       })),
       blockedTimeSlots: blockedSlotsRes.rows.map(row => ({
         id: row.id,
-        date: row.blocked_date.toISOString().split('T')[0],
+        date: formatDateOnly(row.blocked_date),
         timeSlot: row.time_slot,
         reason: row.reason,
       })),
@@ -92,7 +93,7 @@ export const unblockDate = async (request: FastifyRequest, reply: FastifyReply) 
       return reply.status(404).send({ error: 'Blocked date record not found.' });
     }
 
-    const dateStr = findRes.rows[0].blocked_date.toISOString().split('T')[0];
+    const dateStr = formatDateOnly(findRes.rows[0].blocked_date);
 
     await query('DELETE FROM blocked_dates WHERE id = $1', [id]);
 
@@ -145,7 +146,7 @@ export const unblockTimeSlot = async (request: FastifyRequest, reply: FastifyRep
     }
 
     const { blocked_date, time_slot } = findRes.rows[0];
-    const dateStr = blocked_date.toISOString().split('T')[0];
+    const dateStr = formatDateOnly(blocked_date);
 
     await query('DELETE FROM blocked_time_slots WHERE id = $1', [id]);
 

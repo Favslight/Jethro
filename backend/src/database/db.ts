@@ -1,5 +1,9 @@
-import { Pool } from 'pg';
+import { Pool, types } from 'pg';
 import { env } from '../config/env';
+
+// Keep PostgreSQL DATE columns as calendar-only strings. Converting them to JS
+// Date objects can shift the displayed day when server/browser timezones differ.
+types.setTypeParser(1082, (value) => value);
 
 export const pool = new Pool({
   connectionString: env.DATABASE_URL,

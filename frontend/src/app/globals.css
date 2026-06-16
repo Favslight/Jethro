@@ -108,3 +108,17 @@ body {
 .dark textarea::placeholder {
   color: #78918b !important;
 }
+
+.text-gray-300 {
+  color: #94a3b8 !important;
+}
+
+.text-gray-400 {
+  color: #64748b !important;
+}
+
+.dark .text-gray-300,
+.dark .text-gray-400,
+.dark .text-slate-400 {
+  color: #b6c7c2 !important;
+}

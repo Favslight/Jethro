@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { api } from '../../../lib/api';
+import { toDateKey } from '../../../lib/dates';
 import { 
   Lock, Unlock, Calendar, Clock, Trash2, Plus, Loader2, RefreshCw, AlertCircle, HelpCircle
 } from 'lucide-react';
@@ -130,7 +131,7 @@ export default function AdminAvailabilityPage() {
   const getMinDateString = () => {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
-    return tomorrow.toISOString().split('T')[0];
+    return toDateKey(tomorrow);
   };
 
   return (

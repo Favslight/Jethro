@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { api } from '../../../lib/api';
+import { parseDateOnly, toDateKey } from '../../../lib/dates';
 import { 
   ChevronLeft, ChevronRight, Calendar as CalendarIcon, Clock, Lock, Unlock, 
   Loader2, Inbox, CheckCircle, RefreshCw, AlertCircle 
@@ -35,9 +36,9 @@ export default function AdminCalendarPage() {
       const month = currentDate.getMonth();
 
       // Start date: 1st of current month (go back 7 days for safety padding)
-      const startDate = new Date(year, month, -7).toISOString().split('T')[0];
+      const startDate = toDateKey(new Date(year, month, -7));
       // End date: end of current month (go forward 7 days for padding)
-      const endDate = new Date(year, month + 1, 7).toISOString().split('T')[0];
+      const endDate = toDateKey(new Date(year, month + 1, 7));
 
       const res = await api.getDashboardCalendar(startDate, endDate);
       if (res.success) {
@@ -216,8 +217,8 @@ export default function AdminCalendarPage() {
           ) : (
             <div className="grid grid-cols-7 gap-1.5">
               {calendarCells.map((cell, idx) => {
-                const dateStr = cell.date.toISOString().split('T')[0];
-                const isToday = new Date().toISOString().split('T')[0] === dateStr;
+                const dateStr = toDateKey(cell.date);
+                const isToday = toDateKey(new Date()) === dateStr;
                 const isSelected = selectedDateStr === dateStr;
                 
                 // Get events for this cell
@@ -276,7 +277,7 @@ export default function AdminCalendarPage() {
             <div className="border-b border-gray-100 pb-3">
               <h3 className="font-serif font-bold text-navy-900 text-base">Day Operations</h3>
               <p className="text-[10px] text-gray-500 font-mono mt-0.5">
-                {selectedDateStr ? new Date(selectedDateStr).toLocaleDateString('default', { dateStyle: 'full' }) : 'Select a date on the calendar'}
+                {selectedDateStr ? parseDateOnly(selectedDateStr).toLocaleDateString('default', { dateStyle: 'full' }) : 'Select a date on the calendar'}
               </p>
             </div>
 

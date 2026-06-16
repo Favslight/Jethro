@@ -11,6 +11,7 @@ import {
   sendOTPEmail,
 } from '../emails/email.service';
 import { logAdminAction } from '../utils/audit';
+import { formatDateOnly } from '../utils/dates';
 
 // Secure Alphanumeric Booking ID Generator (Format: JMD-XXXX-XXXX)
 export const generateBookingId = (): string => {
@@ -62,7 +63,7 @@ const rescheduleSchema = z.object({
 export const createAppointment = async (request: FastifyRequest, reply: FastifyReply) => {
   try {
     const body = bookingSchema.parse(request.body);
-    const today = new Date().toISOString().split('T')[0];
+    const today = formatDateOnly(new Date()) || '';
 
     // Check if requested date is in the past
     if (body.preferred_date < today) {
@@ -431,7 +432,7 @@ export const approveAppointment = async (request: FastifyRequest, reply: Fastify
       updated.visitor_email,
       updated.visitor_name,
       updated.booking_id,
-      updated.approved_date.toISOString().split('T')[0],
+      formatDateOnly(updated.approved_date) || app.preferred_date,
       updated.approved_time_slot
     ).catch(err => console.error('Failed to send approval email', err));
 

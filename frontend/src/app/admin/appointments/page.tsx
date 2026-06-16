@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { api } from '../../../lib/api';
+import { formatDateOnly } from '../../../lib/dates';
 import { Search, Filter, Calendar, Clock, Loader2, ArrowRight, X, ChevronRight } from 'lucide-react';
 
 export default function AdminAppointmentsPage() {
@@ -232,8 +233,8 @@ export default function AdminAppointmentsPage() {
                           <Calendar className="h-3 w-3 text-gold-500" />
                           <span>
                             {item.status.toUpperCase() === 'PENDING'
-                              ? item.preferred_date.split('T')[0]
-                              : (item.approved_date ? item.approved_date.split('T')[0] : item.preferred_date.split('T')[0])}
+                              ? formatDateOnly(item.preferred_date)
+                              : (item.approved_date ? formatDateOnly(item.approved_date) : formatDateOnly(item.preferred_date))}
                           </span>
                         </div>
                         <div className="flex items-center gap-1 text-gray-400 text-[10px]">
