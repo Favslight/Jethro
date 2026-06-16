@@ -130,3 +130,42 @@ export const getDashboardCalendar = async (request: FastifyRequest, reply: Fasti
     return reply.status(500).send({ error: 'Failed to fetch calendar entries.' });
   }
 };
+
+export const getEmailLogs = async (request: FastifyRequest, reply: FastifyReply) => {
+  try {
+    const result = await query(`
+      SELECT id, recipient, email_type, status, resend_id, error_message, sent_at
+      FROM email_logs
+      ORDER BY sent_at DESC
+      LIMIT 100
+    `);
+
+    return reply.send({
+      success: true,
+      logs: result.rows,
+    });
+  } catch (error) {
+    console.error('Error fetching email logs:', error);
+    return reply.status(500).send({ error: 'Failed to fetch email logs.' });
+  }
+};
+
+export const getAuditLogs = async (request: FastifyRequest, reply: FastifyReply) => {
+  try {
+    const result = await query(`
+      SELECT l.id, l.admin_id, a.username AS admin_username, l.action, l.details, l.ip_address, l.created_at
+      FROM audit_logs l
+      LEFT JOIN admins a ON l.admin_id = a.id
+      ORDER BY l.created_at DESC
+      LIMIT 100
+    `);
+
+    return reply.send({
+      success: true,
+      logs: result.rows,
+    });
+  } catch (error) {
+    console.error('Error fetching audit logs:', error);
+    return reply.status(500).send({ error: 'Failed to fetch audit logs.' });
+  }
+};

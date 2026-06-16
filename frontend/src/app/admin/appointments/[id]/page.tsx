@@ -27,6 +27,7 @@ export default function AdminAppointmentDetailPage() {
   const [history, setHistory] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [actionLoading, setActionLoading] = useState(false);
 
   // Reschedule Form State
@@ -80,10 +81,12 @@ export default function AdminAppointmentDetailPage() {
   const handleApprove = async () => {
     setActionLoading(true);
     setError(null);
+    setNotice(null);
     try {
       const res = await api.approveAppointment(id);
       if (res.success) {
         await loadAppointmentDetails();
+        setNotice('Appointment approved and visitor notification queued.');
         setActiveTab('status');
       }
     } catch (err: any) {
@@ -98,11 +101,13 @@ export default function AdminAppointmentDetailPage() {
     if (!rejectReason.trim()) return;
     setActionLoading(true);
     setError(null);
+    setNotice(null);
     try {
       const res = await api.rejectAppointment(id, rejectReason.trim());
       if (res.success) {
         await loadAppointmentDetails();
         setRejectReason('');
+        setNotice('Appointment rejected and visitor notification queued.');
         setActiveTab('status');
       }
     } catch (err: any) {
@@ -117,12 +122,14 @@ export default function AdminAppointmentDetailPage() {
     if (!rescheduleDate || !rescheduleSlot) return;
     setActionLoading(true);
     setError(null);
+    setNotice(null);
     try {
       const res = await api.rescheduleAppointment(id, rescheduleDate, rescheduleSlot);
       if (res.success) {
         await loadAppointmentDetails();
         setRescheduleDate('');
         setRescheduleSlot('');
+        setNotice('Appointment rescheduled and visitor notification queued.');
         setActiveTab('status');
       }
     } catch (err: any) {
@@ -135,10 +142,12 @@ export default function AdminAppointmentDetailPage() {
   const handleComplete = async () => {
     setActionLoading(true);
     setError(null);
+    setNotice(null);
     try {
       const res = await api.markCompleted(id);
       if (res.success) {
         await loadAppointmentDetails();
+        setNotice('Appointment marked as completed.');
       }
     } catch (err: any) {
       setError(err?.message || 'Failed to complete appointment.');
@@ -150,10 +159,12 @@ export default function AdminAppointmentDetailPage() {
   const handleMiss = async () => {
     setActionLoading(true);
     setError(null);
+    setNotice(null);
     try {
       const res = await api.markMissed(id);
       if (res.success) {
         await loadAppointmentDetails();
+        setNotice('Appointment marked as missed.');
       }
     } catch (err: any) {
       setError(err?.message || 'Failed to mark appointment missed.');
@@ -228,6 +239,12 @@ export default function AdminAppointmentDetailPage() {
       {error && (
         <div className="p-4 bg-red-50 border border-red-200 text-red-700 text-xs font-semibold rounded-sm">
           {error}
+        </div>
+      )}
+
+      {notice && (
+        <div className="p-4 bg-green-50 border border-green-200 text-green-700 text-xs font-semibold rounded-sm">
+          {notice}
         </div>
       )}
 
@@ -357,7 +374,7 @@ export default function AdminAppointmentDetailPage() {
                 onClick={() => setActiveTab('reject')}
                 className={`w-1/4 py-3 text-center border-r border-gray-200 ${activeTab === 'reject' ? 'bg-white text-navy-900 font-bold border-t-2 border-t-gold-500' : 'hover:bg-gray-100'}`}
               >
-                Decline
+                Reject
               </button>
               <button
                 onClick={() => setActiveTab('status')}
@@ -458,7 +475,7 @@ export default function AdminAppointmentDetailPage() {
               {/* Tab 3: Rejection */}
               {activeTab === 'reject' && (
                 <form onSubmit={handleReject} className="space-y-4">
-                  <h5 className="font-serif font-bold text-navy-900 text-sm">Decline Appointment</h5>
+                  <h5 className="font-serif font-bold text-navy-900 text-sm">Reject Appointment</h5>
                   <p className="text-xs text-gray-500 leading-relaxed">
                     Set appointment status to <span className="font-semibold text-rose-700">REJECTED</span>. You must state a valid reason which will be emailed to the visitor.
                   </p>
@@ -480,7 +497,7 @@ export default function AdminAppointmentDetailPage() {
                     disabled={actionLoading || !rejectReason.trim() || appointment.status === 'REJECTED'}
                     className="w-full inline-flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs uppercase tracking-widest py-3 rounded-sm transition-executive disabled:bg-gray-150 disabled:text-gray-400"
                   >
-                    {actionLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Decline Request'}
+                    {actionLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Reject Request'}
                   </button>
                 </form>
               )}

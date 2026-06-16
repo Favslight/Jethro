@@ -4,7 +4,8 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { api } from '../../lib/api';
-import { LayoutDashboard, Calendar, Users, Clock, LogOut, Loader2, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Calendar, Users, Clock, LogOut, Loader2, Menu, X, Mail, ShieldCheck } from 'lucide-react';
+import ThemeToggle from '../../components/ThemeToggle';
 
 export default function AdminLayout({
   children,
@@ -59,6 +60,8 @@ export default function AdminLayout({
     { name: 'Appointments', href: '/admin/appointments', icon: Users },
     { name: 'Calendar View', href: '/admin/calendar', icon: Calendar },
     { name: 'Schedule Blocks', href: '/admin/availability', icon: Clock },
+    { name: 'Email Logs', href: '/admin/email-logs', icon: Mail },
+    { name: 'Audit Logs', href: '/admin/audit-logs', icon: ShieldCheck },
   ];
 
   const isActive = (href: string) => {
@@ -130,6 +133,7 @@ export default function AdminLayout({
               <span className="text-xs font-semibold text-white truncate">{admin?.username || 'Administrator'}</span>
               <span className="text-[10px] text-gray-500 truncate">{admin?.email || 'office@daar.com'}</span>
             </div>
+            <ThemeToggle />
             <button
               onClick={handleLogout}
               className="p-2 rounded-sm text-gray-400 hover:text-rose-500 hover:bg-navy-800 transition-executive"
@@ -150,12 +154,15 @@ export default function AdminLayout({
             </div>
             <span className="font-serif text-xs font-semibold tracking-wider uppercase">JMD ADMIN</span>
           </Link>
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="p-1 rounded-md text-gray-300 hover:text-white"
-          >
-            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <button
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="p-1 rounded-md text-gray-300 hover:text-white"
+            >
+              {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
         </header>
 
         {/* Mobile Navigation Drawer */}
@@ -208,6 +215,7 @@ export default function AdminLayout({
           <span className="text-[10px] uppercase font-mono font-bold tracking-widest text-gold-600 bg-gold-50 px-2.5 py-1.5 border border-gold-500/10 rounded-sm">
             Secure Session Active
           </span>
+          <ThemeToggle />
         </header>
         <main className="flex-grow p-8">
           {children}

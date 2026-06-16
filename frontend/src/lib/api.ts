@@ -31,9 +31,9 @@ const request = async <T = any>(
 ): Promise<T> => {
   const url = `${API_URL}${path}`;
 
-  // Default headers
   const headers = new Headers(options.headers || {});
-  if (!headers.has('Content-Type') && !(options.body instanceof FormData)) {
+  const hasRequestBody = options.body !== undefined && options.body !== null;
+  if (hasRequestBody && !headers.has('Content-Type') && !(options.body instanceof FormData)) {
     headers.set('Content-Type', 'application/json');
   }
 
@@ -199,5 +199,9 @@ export const api = {
     request(`/api/admin/dashboard/calendar?start=${start}&end=${end}`, {
       method: 'GET',
     }),
+
+  getEmailLogs: () => request('/api/admin/dashboard/email-logs', { method: 'GET' }),
+
+  getAuditLogs: () => request('/api/admin/dashboard/audit-logs', { method: 'GET' }),
 };
 export type { ApiError };

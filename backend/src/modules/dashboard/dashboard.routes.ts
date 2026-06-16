@@ -1,5 +1,5 @@
 import { FastifyInstance } from 'fastify';
-import { getDashboardStats, getDashboardCalendar } from './dashboard.controller';
+import { getDashboardStats, getDashboardCalendar, getEmailLogs, getAuditLogs } from './dashboard.controller';
 import { adminAuth } from '../../middlewares/auth';
 
 export default async function dashboardRoutes(fastify: FastifyInstance) {
@@ -11,4 +11,8 @@ export default async function dashboardRoutes(fastify: FastifyInstance) {
 
   // Calendar
   fastify.get('/calendar', getDashboardCalendar);
+
+  // Logs
+  fastify.get('/email-logs', getEmailLogs);
+  fastify.get('/audit-logs', getAuditLogs);
 }
