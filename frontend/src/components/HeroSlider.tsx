@@ -37,14 +37,15 @@ export default function HeroSlider() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden bg-navy-950 text-white">
-      <div className="absolute inset-0 bg-[linear-gradient(140deg,#071411_0%,#10231f_48%,#1f4d43_100%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(255,255,255,0.14),transparent_34%)]" />
-      <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#f7f9f8] to-transparent" />
+    <section className="relative overflow-hidden bg-[#050b12] text-white">
+      <div className="absolute inset-0 bg-[linear-gradient(135deg,#050b12_0%,#071411_32%,#123c3a_58%,#312e81_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_22%,rgba(6,182,212,0.34),transparent_30%),radial-gradient(circle_at_78%_18%,rgba(124,58,237,0.26),transparent_30%),radial-gradient(circle_at_50%_78%,rgba(47,154,134,0.3),transparent_38%)]" />
+      <div className="absolute inset-0 opacity-[0.16] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:52px_52px]" />
+      <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#f7f9f8] to-transparent dark:from-[#050b12]" />
 
       <div className="relative z-10 mx-auto flex min-h-[680px] max-w-7xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6 lg:px-8">
         <div className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-white/85 backdrop-blur-md sm:text-[11px] sm:tracking-[0.24em]">
-          <ShieldCheck className="h-3.5 w-3.5 flex-shrink-0 text-gold-100" />
+          <ShieldCheck className="h-3.5 w-3.5 flex-shrink-0 text-cyan-200" />
           <span className="truncate">African Innovation Leadership</span>
         </div>
 
@@ -57,7 +58,7 @@ export default function HeroSlider() {
                   idx === current ? 'opacity-100' : 'pointer-events-none opacity-0'
                 }`}
               >
-                <p className="mx-auto max-w-3xl font-mono text-xs font-bold uppercase leading-6 tracking-[0.2em] text-gold-100 sm:tracking-[0.24em]">
+                <p className="mx-auto max-w-3xl font-mono text-xs font-bold uppercase leading-6 tracking-[0.2em] text-cyan-100 sm:tracking-[0.24em]">
                   {slide.eyebrow}
                 </p>
                 <h1 className="mt-5 max-w-5xl font-serif text-4xl font-bold leading-[1.06] tracking-wide text-white sm:text-6xl lg:text-7xl">
@@ -88,14 +89,14 @@ export default function HeroSlider() {
         <div className="mt-9 flex w-full max-w-md flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center">
           <Link
             href="/book"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-white px-6 py-3 text-xs font-bold uppercase tracking-widest text-navy-900 shadow-xl shadow-black/10 transition-executive hover:-translate-y-0.5 hover:bg-gold-50"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-white px-6 py-3 text-xs font-bold uppercase tracking-widest text-navy-900 shadow-xl shadow-black/10 transition-executive hover:-translate-y-0.5 hover:bg-cyan-50"
           >
-            <Calendar className="h-4 w-4 text-gold-600" />
+            <Calendar className="h-4 w-4 text-cyan-600" />
             Book Appointment
           </Link>
           <Link
             href="/track"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-white/25 bg-white/10 px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition-executive hover:-translate-y-0.5 hover:border-gold-100 hover:bg-white/15"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-white/25 bg-white/10 px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition-executive hover:-translate-y-0.5 hover:border-cyan-100 hover:bg-white/15"
           >
             Track Request
             <ArrowRight className="h-4 w-4" />

@@ -29,10 +29,6 @@ export default function AdminLoginPage() {
 
       const res = await api.adminLogin(formData);
       if (res.success) {
-        // Save simple admin session flag in sessionStorage (not the token itself, cookie holds JWT)
-        if (typeof window !== 'undefined') {
-          sessionStorage.setItem('admin_session', 'active');
-        }
         router.push('/admin/dashboard');
       }
     } catch (err: any) {

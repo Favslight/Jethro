@@ -228,7 +228,7 @@ export const verifyTrackingOtp = async (request: FastifyRequest, reply: FastifyR
       path: '/',
       httpOnly: true,
       secure: isProduction,
-      sameSite: 'lax',
+      sameSite: isProduction ? 'none' : 'lax',
       maxAge: 3600, // 1 hour
     });
 

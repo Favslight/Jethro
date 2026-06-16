@@ -17,6 +17,13 @@ const getTrackerToken = (): string | null => {
   return null;
 };
 
+const getAdminToken = (): string | null => {
+  if (typeof window !== 'undefined') {
+    return sessionStorage.getItem('admin_token');
+  }
+  return null;
+};
+
 // Generic fetch wrapper
 const request = async <T = any>(
   path: string,
@@ -30,10 +37,10 @@ const request = async <T = any>(
     headers.set('Content-Type', 'application/json');
   }
 
-  // Attach tracker token if present in sessionStorage (fallback helper)
-  const trackerToken = getTrackerToken();
-  if (trackerToken) {
-    headers.set('Authorization', `Bearer ${trackerToken}`);
+  const isAdminRequest = path.startsWith('/api/admin') || path === '/api/auth/me' || path === '/api/auth/logout';
+  const fallbackToken = isAdminRequest ? getAdminToken() : getTrackerToken();
+  if (fallbackToken) {
+    headers.set('Authorization', `Bearer ${fallbackToken}`);
   }
 
   const response = await fetch(url, {
@@ -97,9 +104,15 @@ export const api = {
   }),
 
   // Admin Auth
-  adminLogin: (data: any) => request('/api/auth/login', {
+  adminLogin: (data: any) => request<{ success: boolean; admin: any; token?: string }>('/api/auth/login', {
     method: 'POST',
     body: JSON.stringify(data),
+  }).then(res => {
+    if (typeof window !== 'undefined' && res.token) {
+      sessionStorage.setItem('admin_token', res.token);
+      sessionStorage.setItem('admin_session', 'active');
+    }
+    return res;
   }),
 
   adminLogout: () => request('/api/auth/logout', {
@@ -107,6 +120,7 @@ export const api = {
   }).then(res => {
     if (typeof window !== 'undefined') {
       sessionStorage.removeItem('admin_session');
+      sessionStorage.removeItem('admin_token');
     }
     return res;
   }),

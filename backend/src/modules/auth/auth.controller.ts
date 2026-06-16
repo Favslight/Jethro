@@ -53,7 +53,7 @@ export const loginHandler = async (request: FastifyRequest, reply: FastifyReply)
       path: '/',
       httpOnly: true,
       secure: isProduction,
-      sameSite: 'lax',
+      sameSite: isProduction ? 'none' : 'lax',
       maxAge: 24 * 60 * 60, // 24 hours
     });
 
@@ -67,6 +67,7 @@ export const loginHandler = async (request: FastifyRequest, reply: FastifyReply)
         username: admin.username,
         email: admin.email,
       },
+      token,
     });
   } catch (error: any) {
     if (error instanceof z.ZodError) {
@@ -89,7 +90,7 @@ export const logoutHandler = async (request: FastifyRequest, reply: FastifyReply
   reply.clearCookie('admin_token', {
     path: '/',
     secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
   });
 
   return reply.send({ success: true, message: 'Logged out successfully.' });

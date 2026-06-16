@@ -5,107 +5,108 @@ import Link from 'next/link';
 import HeroSlider from '../../components/HeroSlider';
 import {
   ArrowRight,
-  Award,
   BriefcaseBusiness,
   CalendarDays,
   CheckCircle2,
   Clock,
-  Compass,
-  FileText,
   Mail,
   MapPin,
   Phone,
   ShieldCheck,
+  Bot,
+  Network,
+  ShoppingBag,
 } from 'lucide-react';
 
 const categories = [
   {
-    name: 'Initial Consultation',
+    name: 'AI Strategy Session',
     duration: '45 Minutes',
-    desc: 'For exploratory discussions, project fit, and advisory scope.',
-    icon: Compass,
+    desc: 'For AI product direction, automation ideas, and builder ecosystem conversations.',
+    icon: Bot,
   },
   {
-    name: 'Strategy Advisory',
+    name: 'Digital Commerce',
     duration: '60 Minutes',
-    desc: 'For operational strategy, governance reviews, and decision support.',
-    icon: Award,
+    desc: 'For marketplace, smart commerce, and platform growth discussions.',
+    icon: ShoppingBag,
   },
   {
-    name: 'Business Inquiry',
+    name: 'Blockchain & Fintech',
     duration: '30 Minutes',
-    desc: 'For focused introductions, formal requests, and brief coordination.',
-    icon: FileText,
+    desc: 'For exchange, network, digital finance, and infrastructure inquiries.',
+    icon: Network,
   },
   {
-    name: 'Advisory Board',
+    name: 'Ecosystem Partnership',
     duration: '90 Minutes',
-    desc: 'For structured board commitments and executive-level engagements.',
+    desc: 'For NAB, CBRILLIANCE, and Africa-focused innovation partnerships.',
     icon: BriefcaseBusiness,
   },
 ];
 
 const principles = [
-  'Private request review',
-  'OTP-protected tracking',
-  'Clear status updates',
-  'Structured time allocation',
+  'AI-builder ecosystem',
+  'African digital commerce',
+  'Blockchain infrastructure',
+  'Secure appointment flow',
 ];
 
 export default function LandingPage() {
   return (
-    <div className="flex-grow bg-[#f7f9f8] font-sans text-navy-900">
+    <div className="flex-grow bg-[#f7f9f8] font-sans text-navy-900 dark:bg-[#050b12]">
       <HeroSlider />
 
       <section className="relative overflow-hidden py-20 md:py-28">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_12%,rgba(6,182,212,0.14),transparent_30%),radial-gradient(circle_at_88%_8%,rgba(124,58,237,0.12),transparent_28%)] dark:opacity-80" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" />
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
             <div className="sticky top-28 space-y-5">
               <span className="inline-flex rounded-full bg-gold-50 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-gold-700">
-                Executive Office
+                Technology Ecosystem
               </span>
               <h2 className="font-serif text-3xl font-bold leading-tight text-navy-950 md:text-5xl">
-                A refined appointment flow for high-value conversations.
+                A builder-led platform for Africa&apos;s next digital economy.
               </h2>
               <p className="max-w-xl text-sm leading-7 text-navy-500 md:text-base">
-                The booking experience is designed for discreet executive access: request the right meeting format, wait for review, and keep your status visible through secure verification.
+                JMD&apos;s work sits across artificial intelligence, digital commerce, blockchain infrastructure, fintech, and ecosystem development, with a focus on African ownership of emerging technology.
               </p>
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-sm border border-navy-100 bg-white/80 p-5 shadow-executive backdrop-blur-md md:p-8">
+            <div className="rounded-sm border border-navy-100 bg-white/80 p-5 shadow-executive backdrop-blur-md dark:border-white/10 dark:bg-white/7 md:p-8">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {principles.map((item) => (
                   <div
                     key={item}
-                    className="flex min-h-24 items-start gap-3 rounded-sm border border-navy-100 bg-gradient-to-br from-white to-gold-50/50 p-5"
+                    className="flex min-h-24 items-start gap-3 rounded-sm border border-navy-100 bg-gradient-to-br from-white to-cyan-50/70 p-5 dark:border-white/10 dark:from-white/8 dark:to-cyan-400/10"
                   >
                     <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-gold-600" />
                     <div>
                       <h3 className="font-serif text-base font-bold text-navy-950">{item}</h3>
                       <p className="mt-1 text-xs leading-5 text-navy-500">
-                        Built to keep the process orderly, legible, and appropriate for executive scheduling.
+                        Built around practical technology ownership, platform thinking, and professional access.
                       </p>
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-6 rounded-sm bg-[linear-gradient(135deg,#10231f_0%,#203b34_54%,#2f9a86_100%)] p-6 text-white md:p-8">
+              <div className="mt-6 rounded-sm bg-[linear-gradient(135deg,#08111f_0%,#164e63_40%,#2f9a86_72%,#7c3aed_100%)] p-6 text-white md:p-8">
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                   <div>
-                    <p className="font-serif text-3xl font-bold">4</p>
-                    <p className="mt-1 text-xs uppercase tracking-widest text-white/65">Session Formats</p>
+                    <p className="font-serif text-3xl font-bold">AI</p>
+                    <p className="mt-1 text-xs uppercase tracking-widest text-white/65">Product Direction</p>
                   </div>
                   <div>
-                    <p className="font-serif text-3xl font-bold">OTP</p>
-                    <p className="mt-1 text-xs uppercase tracking-widest text-white/65">Secure Tracking</p>
+                    <p className="font-serif text-3xl font-bold">NAB</p>
+                    <p className="mt-1 text-xs uppercase tracking-widest text-white/65">Builder Network</p>
                   </div>
                   <div>
-                    <p className="font-serif text-3xl font-bold">24h</p>
-                    <p className="mt-1 text-xs uppercase tracking-widest text-white/65">Admin Session</p>
+                    <p className="font-serif text-3xl font-bold">Web3</p>
+                    <p className="mt-1 text-xs uppercase tracking-widest text-white/65">Digital Rails</p>
                   </div>
                 </div>
               </div>
@@ -114,17 +115,17 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="bg-white py-20 md:py-28">
+      <section className="bg-white py-20 md:py-28 dark:bg-[#071411]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-14 max-w-3xl text-center">
             <span className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-gold-700">
-              Appointment Categories
+              Meeting Channels
             </span>
             <h2 className="mt-4 font-serif text-3xl font-bold text-navy-950 md:text-5xl">
-              Choose the format that fits the conversation.
+              Choose the technology conversation you want to start.
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-navy-500">
-              Each appointment type is structured to help the office understand urgency, scope, and the right time allocation before approval.
+              Appointment requests are organized around JMD&apos;s work in AI, commerce, blockchain, fintech, and African innovation ecosystems.
             </p>
           </div>
 
@@ -134,10 +135,10 @@ export default function LandingPage() {
               return (
                 <article
                   key={cat.name}
-                  className="group flex min-h-72 flex-col justify-between rounded-sm border border-navy-100 bg-[#fbfcfb] p-6 transition-executive hover:-translate-y-1 hover:border-gold-500/50 hover:bg-gradient-to-br hover:from-white hover:to-gold-50"
+                  className="group flex min-h-72 flex-col justify-between rounded-sm border border-navy-100 bg-[#fbfcfb] p-6 transition-executive hover:-translate-y-1 hover:border-cyan-400/60 hover:bg-gradient-to-br hover:from-white hover:to-cyan-50 dark:border-white/10 dark:bg-white/7 dark:hover:from-white/10 dark:hover:to-cyan-400/10"
                 >
                   <div>
-                    <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-sm bg-navy-900 text-white transition-executive group-hover:bg-gold-600">
+                    <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-sm bg-[linear-gradient(135deg,#06b6d4,#2f9a86)] text-white transition-executive group-hover:scale-105">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h3 className="font-serif text-lg font-bold text-navy-950">{cat.name}</h3>
@@ -155,14 +156,14 @@ export default function LandingPage() {
       </section>
 
       <section className="relative overflow-hidden bg-navy-950 py-20 text-white md:py-28">
-        <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(47,154,134,0.32),transparent_44%),radial-gradient(circle_at_82%_14%,rgba(255,255,255,0.12),transparent_32%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(6,182,212,0.32),transparent_40%),radial-gradient(circle_at_82%_14%,rgba(124,58,237,0.22),transparent_32%)]" />
         <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
             <span className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-gold-100">
-              Office Coordination
+              Appointment Access
             </span>
             <h2 className="mt-4 font-serif text-3xl font-bold leading-tight md:text-5xl">
-              Ready when the request needs a formal channel.
+              Connect with a technology builder shaping practical African innovation.
             </h2>
           </div>
 
@@ -189,9 +190,9 @@ export default function LandingPage() {
               <div className="flex items-start gap-3">
                 <ShieldCheck className="mt-0.5 h-5 w-5 flex-shrink-0 text-gold-600" />
                 <div>
-                  <p className="font-serif text-lg font-bold">Submit a secure request</p>
+                  <p className="font-serif text-lg font-bold">Submit a secure technology request</p>
                   <p className="mt-1 text-xs leading-5 text-navy-500">
-                    Receive a booking ID and track the administrative review through email verification.
+                    Receive a booking ID and track review updates through email verification.
                   </p>
                 </div>
               </div>

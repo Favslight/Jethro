@@ -36,12 +36,13 @@ const platforms = ['CBrilliance Exchange', 'CBrixi', 'CBC Network', 'CWealth Flo
 
 export default function AboutPage() {
   return (
-    <div className="bg-[#f7f9f8] text-navy-950">
-      <section className="relative overflow-hidden bg-navy-950 py-20 text-white md:py-28">
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(47,154,134,0.36),transparent_48%),radial-gradient(circle_at_78%_14%,rgba(255,255,255,0.14),transparent_32%)]" />
+    <div className="bg-[#f7f9f8] text-navy-950 dark:bg-[#050b12]">
+      <section className="relative overflow-hidden bg-[#050b12] py-20 text-white md:py-28">
+        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(6,182,212,0.34),transparent_38%),linear-gradient(145deg,transparent_38%,rgba(124,58,237,0.2)_100%),radial-gradient(circle_at_78%_14%,rgba(47,154,134,0.22),transparent_32%)]" />
+        <div className="absolute inset-0 opacity-[0.14] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:56px_56px]" />
         <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.26em] text-gold-100">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.26em] text-cyan-100">
               About Jethro Mark Da&apos;ar
             </p>
             <h1 className="mt-5 max-w-4xl font-serif text-4xl font-bold leading-tight md:text-6xl">
@@ -69,10 +70,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-20 md:py-28">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <section className="relative overflow-hidden py-20 md:py-28">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_20%,rgba(6,182,212,0.13),transparent_30%)]" />
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <span className="inline-flex rounded-full bg-gold-50 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-gold-700">
+            <span className="inline-flex rounded-full bg-cyan-50 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-cyan-700 dark:bg-cyan-400/10 dark:text-cyan-200">
               CBRILLIANCE AI-TECHS LTD
             </span>
             <h2 className="mt-5 font-serif text-3xl font-bold leading-tight md:text-5xl">
@@ -102,7 +104,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-white py-20">
+      <section className="bg-white py-20 dark:bg-[#071411]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-12 max-w-3xl text-center">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-gold-700">
@@ -117,8 +119,8 @@ export default function AboutPage() {
             {focusAreas.map((area) => {
               const Icon = area.icon;
               return (
-                <article key={area.title} className="rounded-sm border border-navy-100 bg-[#fbfcfb] p-6 transition-executive hover:-translate-y-1 hover:border-gold-500/40">
-                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-sm bg-navy-950 text-white">
+                <article key={area.title} className="rounded-sm border border-navy-100 bg-[#fbfcfb] p-6 transition-executive hover:-translate-y-1 hover:border-cyan-400/50 dark:border-white/10 dark:bg-white/7">
+                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-sm bg-[linear-gradient(135deg,#06b6d4,#2f9a86,#7c3aed)] text-white">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-serif text-lg font-bold">{area.title}</h3>
@@ -131,7 +133,7 @@ export default function AboutPage() {
       </section>
 
       <section className="relative overflow-hidden bg-navy-950 py-20 text-white md:py-28">
-        <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(47,154,134,0.3),transparent_45%),radial-gradient(circle_at_18%_12%,rgba(255,255,255,0.12),transparent_32%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(6,182,212,0.28),transparent_45%),radial-gradient(circle_at_18%_12%,rgba(124,58,237,0.2),transparent_32%)]" />
         <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
             <div className="mx-auto max-w-sm rounded-sm border border-white/15 bg-white/10 p-2 shadow-2xl shadow-black/25 backdrop-blur-md">
@@ -148,7 +150,7 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-gold-100">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-cyan-100">
               Nigerian AI Builders
             </p>
             <h2 className="mt-5 max-w-4xl font-serif text-3xl font-bold leading-tight md:text-5xl">
@@ -167,7 +169,7 @@ export default function AboutPage() {
       <section className="py-16">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-4 text-center sm:px-6 md:flex-row md:text-left lg:px-8">
           <div>
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-gold-700">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-cyan-700 dark:text-cyan-300">
               Schedule
             </p>
             <h2 className="mt-2 font-serif text-2xl font-bold">Ready to request time?</h2>
@@ -175,14 +177,14 @@ export default function AboutPage() {
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link
               href="/book"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-navy-950 px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition-executive hover:bg-gold-600"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-[linear-gradient(135deg,#06b6d4,#2f9a86)] px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition-executive hover:-translate-y-0.5"
             >
               Book Appointment
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-navy-200 bg-white px-6 py-3 text-xs font-bold uppercase tracking-widest text-navy-950 transition-executive hover:border-gold-500 hover:text-gold-700"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-navy-200 bg-white px-6 py-3 text-xs font-bold uppercase tracking-widest text-navy-950 transition-executive hover:border-cyan-400 hover:text-cyan-700 dark:border-white/10 dark:bg-white/8 dark:text-white"
             >
               <Globe2 className="h-4 w-4" />
               Back Home

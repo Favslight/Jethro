@@ -20,6 +20,12 @@ export const buildApp = (): FastifyInstance => {
     },
   });
 
+  const allowedOrigins = new Set([
+    env.FRONTEND_URL,
+    'http://localhost:3000',
+    'http://127.0.0.1:3000',
+  ]);
+
   // 1. Register Helmet for secure HTTP headers
   app.register(helmet, {
     global: true,
@@ -27,7 +33,14 @@ export const buildApp = (): FastifyInstance => {
 
   // 2. Register CORS restricted to the frontend application
   app.register(cors, {
-    origin: [env.FRONTEND_URL],
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.has(origin)) {
+        callback(null, true);
+        return;
+      }
+
+      callback(new Error('Origin not allowed by CORS'), false);
+    },
     credentials: true,
     methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
   });

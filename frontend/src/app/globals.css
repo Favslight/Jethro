@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --background: #f7f9f8;
@@ -33,6 +34,11 @@ body {
   min-height: 100vh;
 }
 
+.dark body {
+  --background: #050b12;
+  --foreground: #e5f4f1;
+}
+
 /* Custom interactive classes for micro-animations */
 .transition-executive {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -53,4 +59,52 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.dark .bg-white,
+.dark .bg-\[\#fbfcfb\],
+.dark .bg-\[\#f7f9f8\],
+.dark .bg-slate-50 {
+  background-color: #071411 !important;
+}
+
+.dark .bg-navy-50,
+.dark .bg-gold-50 {
+  background-color: rgba(47, 154, 134, 0.12) !important;
+}
+
+.dark .text-navy-950,
+.dark .text-navy-900,
+.dark .text-navy-800,
+.dark .text-slate-900 {
+  color: #f8fafc !important;
+}
+
+.dark .text-navy-700,
+.dark .text-navy-600,
+.dark .text-navy-500,
+.dark .text-gray-500,
+.dark .text-gray-600,
+.dark .text-slate-600 {
+  color: #9fb4ae !important;
+}
+
+.dark .border-navy-100,
+.dark .border-navy-200,
+.dark .border-gray-100,
+.dark .border-gray-200 {
+  border-color: rgba(255, 255, 255, 0.11) !important;
+}
+
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #78918b !important;
 }
