@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import HeroSlider from '../../components/HeroSlider';
 import {
@@ -77,6 +78,29 @@ export default function LandingPage() {
 
           <div className="lg:col-span-7">
             <div className="rounded-sm border border-navy-100 bg-white/80 p-5 shadow-executive backdrop-blur-md dark:border-white/10 dark:bg-white/7 md:p-8">
+              <div className="mb-6 grid grid-cols-1 overflow-hidden rounded-sm border border-navy-100 bg-white shadow-executive dark:border-white/10 dark:bg-white/8 md:grid-cols-12">
+                <div className="relative min-h-[260px] md:col-span-5">
+                  <Image
+                    src="/jethro-nab.jpg"
+                    alt="Jethro Mark Da'ar representing Nigerian AI Builders"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 360px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="flex flex-col justify-center p-5 md:col-span-7">
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-cyan-700 dark:text-cyan-300">
+                    Builder Profile
+                  </p>
+                  <h3 className="mt-3 font-serif text-2xl font-bold text-navy-950">
+                    Championing African AI builders and digital infrastructure.
+                  </h3>
+                  <p className="mt-3 text-sm leading-6 text-navy-500">
+                    JMD&apos;s ecosystem work connects AI advocacy, smart commerce, blockchain rails, and practical technology ownership for African markets.
+                  </p>
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {principles.map((item) => (
                   <div
@@ -172,7 +196,7 @@ export default function LandingPage() {
               <div className="rounded-sm border border-white/10 bg-white/8 p-5 backdrop-blur-md">
                 <MapPin className="h-5 w-5 text-gold-100" />
                 <p className="mt-4 text-sm font-semibold">Office Location</p>
-                <p className="mt-2 text-xs leading-5 text-white/62">Executive Suites, Level 12, Financial Center, NY</p>
+                <p className="mt-2 text-xs leading-5 text-white/62">Opposite Peace Island, Kwang Rayfield, Jos</p>
               </div>
               <div className="rounded-sm border border-white/10 bg-white/8 p-5 backdrop-blur-md">
                 <Phone className="h-5 w-5 text-gold-100" />
@@ -182,7 +206,7 @@ export default function LandingPage() {
               <div className="rounded-sm border border-white/10 bg-white/8 p-5 backdrop-blur-md">
                 <Mail className="h-5 w-5 text-gold-100" />
                 <p className="mt-4 text-sm font-semibold">Secure Email</p>
-                <p className="mt-2 text-xs leading-5 text-white/62">office@jethromarkdaar.com</p>
+                <p className="mt-2 text-xs leading-5 text-white/62">cbrillianceai@gmail.com</p>
               </div>
             </div>
 

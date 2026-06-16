@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { api } from '../../lib/api';
@@ -94,8 +95,14 @@ export default function AdminLayout({
         {/* Brand Banner */}
         <div className="h-20 flex items-center px-6 border-b border-gold-500/20">
           <Link href="/admin/dashboard" className="flex items-center gap-3">
-            <div className="h-8 w-8 bg-gradient-to-br from-gold-500 to-gold-600 rounded-sm flex items-center justify-center border border-gold-200/20">
-              <span className="font-serif font-bold text-navy-900 text-sm">A</span>
+            <div className="relative h-9 w-9 overflow-hidden rounded-sm border border-gold-200/20 bg-white/10">
+              <Image
+                src="/jethro-portrait.jpg"
+                alt="Jethro Mark Da'ar"
+                fill
+                sizes="36px"
+                className="object-cover"
+              />
             </div>
             <div className="flex flex-col">
               <span className="font-serif text-sm font-semibold tracking-wider">ADMIN CONTROL</span>
@@ -149,8 +156,14 @@ export default function AdminLayout({
       <div className="lg:hidden flex flex-col w-full min-h-screen">
         <header className="h-16 bg-navy-900 border-b border-gold-500/20 text-white flex items-center justify-between px-4 z-40">
           <Link href="/admin/dashboard" className="flex items-center gap-2">
-            <div className="h-7 w-7 bg-gold-500 rounded-sm flex items-center justify-center font-bold text-navy-900 text-xs">
-              A
+            <div className="relative h-8 w-8 overflow-hidden rounded-sm border border-gold-200/20 bg-white/10">
+              <Image
+                src="/jethro-portrait.jpg"
+                alt="Jethro Mark Da'ar"
+                fill
+                sizes="32px"
+                className="object-cover"
+              />
             </div>
             <span className="font-serif text-xs font-semibold tracking-wider uppercase">JMD ADMIN</span>
           </Link>

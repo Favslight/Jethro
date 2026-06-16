@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { CalendarDays, Menu, Search, X, Cpu } from 'lucide-react';
+import { CalendarDays, Menu, Search, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 const navLinks = [
@@ -29,8 +30,14 @@ export default function Navbar() {
       <div className="mx-auto max-w-7xl rounded-sm border border-white/40 bg-white/[0.68] text-navy-950 shadow-xl shadow-navy-950/8 backdrop-blur-2xl dark:border-white/10 dark:bg-slate-950/55 dark:text-white dark:shadow-black/30">
         <div className="flex h-[68px] items-center justify-between px-4 sm:px-5 lg:px-6">
           <Link href="/" className="flex min-w-0 items-center gap-3" onClick={() => setIsOpen(false)}>
-            <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-sm bg-[linear-gradient(135deg,#06b6d4,#2f9a86,#7c3aed)] text-white shadow-sm">
-              <Cpu className="h-5 w-5" />
+            <span className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-sm border border-white/60 bg-white shadow-sm dark:border-white/10 dark:bg-white/10">
+              <Image
+                src="/jethro-portrait.jpg"
+                alt="Jethro Mark Da'ar"
+                fill
+                sizes="40px"
+                className="object-cover"
+              />
             </span>
             <span className="min-w-0">
               <span className="block truncate font-serif text-base font-bold tracking-wide sm:text-lg">

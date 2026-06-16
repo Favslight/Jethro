@@ -41,7 +41,7 @@ export default function Footer() {
             <ul className="text-sm space-y-3">
               <li className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-cyan-300 flex-shrink-0 mt-0.5" />
-                <span>Executive Suites, Level 12, Financial Center, NY</span>
+                <span>Opposite Peace Island, Kwang Rayfield, Jos</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-cyan-300 flex-shrink-0" />
@@ -49,7 +49,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-cyan-300 flex-shrink-0" />
-                <span>office@jethromarkdaar.com</span>
+                <span>cbrillianceai@gmail.com</span>
               </li>
             </ul>
           </div>
