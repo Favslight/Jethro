@@ -36,7 +36,7 @@ export default function Navbar() {
                 alt="Jethro Mark Da'ar"
                 fill
                 sizes="40px"
-                className="object-cover"
+                className="object-cover object-[center_30%]"
               />
             </span>
             <span className="min-w-0">

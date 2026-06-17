@@ -32,7 +32,23 @@ const focusAreas = [
   },
 ];
 
-const platforms = ['CBrilliance Exchange', 'CBrixi', 'CBC Network', 'CWealth Flow'];
+const platforms = [
+  'CBrilliance Exchange',
+  'CBrixi',
+  'CBC Network',
+  'CWealth Flow',
+  'AfrESH',
+  'GeniusWav',
+  'Joscity',
+  'Popswit',
+];
+
+const workImages = {
+  founder: '/about/jethro-studio-full.jpeg',
+  company: '/about/jethro-panel.jpeg',
+  advocacy: '/about/jethro-speaking-bw.jpeg',
+  community: '/about/jethro-cbc-event.jpeg',
+};
 
 export default function AboutPage() {
   return (
@@ -72,33 +88,84 @@ export default function AboutPage() {
 
       <section className="relative overflow-hidden py-20 md:py-28">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_20%,rgba(6,182,212,0.13),transparent_30%)]" />
-        <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="lg:col-span-5">
-            <span className="inline-flex rounded-full bg-cyan-50 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-cyan-700 dark:bg-cyan-400/10 dark:text-cyan-200">
-              CBRILLIANCE AI-TECHS LTD
-            </span>
-            <h2 className="mt-5 font-serif text-3xl font-bold leading-tight md:text-5xl">
-              Building interconnected platforms for African digital growth.
-            </h2>
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-sm border border-navy-100 bg-white p-2 shadow-executive dark:border-white/10 dark:bg-white/8">
+                <Image
+                  src={workImages.founder}
+                  alt="Studio portrait of Jethro Mark Da'ar"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 420px"
+                  className="object-cover object-top p-2"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-6 lg:col-span-7">
+              <div>
+                <span className="inline-flex rounded-full bg-cyan-50 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-cyan-700 dark:bg-cyan-400/10 dark:text-cyan-200">
+                  CBRILLIANCE AI-TECHS LTD
+                </span>
+                <h2 className="mt-5 font-serif text-3xl font-bold leading-tight md:text-5xl">
+                  Building interconnected platforms for African digital growth.
+                </h2>
+              </div>
+
+              <div className="space-y-5 text-sm leading-7 text-navy-500 md:text-base">
+                <p>
+                  He is the founder and driving force behind CBRILLIANCE AI-TECHS LTD, a company developing AI-powered platforms, smart commerce systems, blockchain infrastructure, automation solutions, and digital financial products for African markets.
+                </p>
+                <p>
+                  According to reports, the company&apos;s ecosystem includes initiatives such as CBrilliance Exchange, CBrixi, CBC Network, CWealth Flow, and other interconnected digital platforms.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
+                {platforms.map((platform) => (
+                  <div
+                    key={platform}
+                    className="rounded-sm border border-navy-100 bg-white px-4 py-3 font-mono text-xs font-bold uppercase tracking-widest text-navy-700 shadow-executive"
+                  >
+                    {platform}
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <div className="space-y-6 text-sm leading-7 text-navy-500 lg:col-span-7 md:text-base">
-            <p>
-              He is the founder and driving force behind CBRILLIANCE AI-TECHS LTD, a company developing AI-powered platforms, smart commerce systems, blockchain infrastructure, automation solutions, and digital financial products for African markets.
-            </p>
-            <p>
-              According to reports, the company&apos;s ecosystem includes initiatives such as CBrilliance Exchange, CBrixi, CBC Network, CWealth Flow, and other interconnected digital platforms.
-            </p>
+          <div className="mt-14 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="space-y-4 text-sm leading-7 text-navy-500 md:text-base lg:col-span-5">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-gold-700">
+                Public Conversations
+              </p>
+              <h3 className="font-serif text-2xl font-bold leading-tight text-navy-950 md:text-3xl">
+                Connecting the business work with real rooms, panels, and builders.
+              </h3>
+              <p>
+                His work moves between product building, ecosystem conversations, and public advocacy, bringing the company&apos;s platforms into practical discussions about technology ownership and African innovation.
+              </p>
+            </div>
 
-            <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
-              {platforms.map((platform) => (
-                <div
-                  key={platform}
-                  className="rounded-sm border border-navy-100 bg-white px-4 py-3 font-mono text-xs font-bold uppercase tracking-widest text-navy-700 shadow-executive"
-                >
-                  {platform}
-                </div>
-              ))}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-navy-100 bg-white p-2 shadow-executive dark:border-white/10 dark:bg-white/8">
+                <Image
+                  src={workImages.company}
+                  alt="Jethro Mark Da'ar speaking on a technology panel"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 360px"
+                  className="object-cover object-center p-2"
+                />
+              </div>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-navy-100 bg-white p-2 shadow-executive dark:border-white/10 dark:bg-white/8">
+                <Image
+                  src={workImages.advocacy}
+                  alt="Jethro Mark Da'ar addressing an audience"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 360px"
+                  className="object-cover object-center p-2"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -115,19 +182,36 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {focusAreas.map((area) => {
-              const Icon = area.icon;
-              return (
-                <article key={area.title} className="rounded-sm border border-navy-100 bg-[#fbfcfb] p-6 transition-executive hover:-translate-y-1 hover:border-cyan-400/50 dark:border-white/10 dark:bg-white/7">
-                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-sm bg-[linear-gradient(135deg,#06b6d4,#2f9a86,#7c3aed)] text-white">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="font-serif text-lg font-bold">{area.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-navy-500">{area.text}</p>
-                </article>
-              );
-            })}
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:col-span-7">
+              {focusAreas.map((area) => {
+                const Icon = area.icon;
+                return (
+                  <article key={area.title} className="rounded-sm border border-navy-100 bg-[#fbfcfb] p-6 transition-executive hover:-translate-y-1 hover:border-cyan-400/50 dark:border-white/10 dark:bg-white/7">
+                    <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-sm bg-[linear-gradient(135deg,#06b6d4,#2f9a86,#7c3aed)] text-white">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="font-serif text-lg font-bold">{area.title}</h3>
+                    <p className="mt-3 text-sm leading-6 text-navy-500">{area.text}</p>
+                  </article>
+                );
+              })}
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-navy-100 bg-[#fbfcfb] p-2 shadow-executive dark:border-white/10 dark:bg-white/8">
+                <Image
+                  src={workImages.community}
+                  alt="Jethro Mark Da'ar representing CBrilliance work at an event"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 460px"
+                  className="object-cover object-center p-2"
+                />
+              </div>
+              <p className="mt-4 text-sm leading-6 text-navy-500">
+                The focus areas are presented through work already visible in his public-facing ecosystem: events, platforms, builder communities, and digital finance conversations.
+              </p>
+            </div>
           </div>
         </div>
       </section>
