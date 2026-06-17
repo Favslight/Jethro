@@ -23,7 +23,8 @@ export const buildApp = (): FastifyInstance => {
   const allowedOrigins = new Set([
     env.FRONTEND_URL,
     'https://jethro-mark.onrender.com',
-    'https://api.jethromarkdaar.com',
+    'https://jethromarkdaar.com',
+    'https://www.jethromarkdaar.com',
     'http://localhost:3000',
     'http://127.0.0.1:3000',
   ]);
