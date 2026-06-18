@@ -201,7 +201,7 @@ export default function LandingPage() {
               <div className="rounded-sm border border-white/10 bg-white/8 p-5 backdrop-blur-md">
                 <Phone className="h-5 w-5 text-gold-100" />
                 <p className="mt-4 text-sm font-semibold">Direct Dial</p>
-                <p className="mt-2 text-xs leading-5 text-white/80">+1 (555) 890-4821</p>
+                <p className="mt-2 text-xs leading-5 text-white/80">+234 706 762 1916</p>
               </div>
               <div className="rounded-sm border border-white/10 bg-white/8 p-5 backdrop-blur-md">
                 <Mail className="h-5 w-5 text-gold-100" />

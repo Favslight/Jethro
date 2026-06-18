@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Calendar, ShieldCheck } from 'lucide-react';
 
@@ -10,18 +11,27 @@ const SLIDES = [
     title: "Jethro Mark Da'ar",
     description:
       'Building the future of African innovation through Artificial Intelligence, Digital Commerce, Blockchain Infrastructure, and Technology-Driven Economic Development.',
+    image: '/about/jethro-panel.jpeg',
+    imageAlt: "Jethro Mark Da'ar speaking during a technology panel",
+    imagePosition: 'center center',
   },
   {
     eyebrow: 'Structured appointment review',
     title: 'Choose a session format and let the office coordinate the next step.',
     description:
       'Submit the context, select your preferred slot, and receive a booking ID for secure status tracking.',
+    image: '/about/jethro-cage-experience.jpeg',
+    imageAlt: "Jethro Mark Da'ar at The Cage Experience event",
+    imagePosition: 'center center',
   },
   {
     eyebrow: 'No account required',
     title: 'Track every update with your booking ID and email verification.',
     description:
       'Keep the process simple, private, and transparent from submission to approval or rescheduling.',
+    image: '/about/jethro-speaking-crowd-bw.jpg',
+    imageAlt: "Jethro Mark Da'ar speaking into a microphone",
+    imagePosition: 'center center',
   },
 ];
 
@@ -38,9 +48,29 @@ export default function HeroSlider() {
 
   return (
     <section className="relative overflow-hidden bg-[#050b12] text-white">
-      <div className="absolute inset-0 bg-[linear-gradient(135deg,#050b12_0%,#071411_32%,#123c3a_58%,#312e81_100%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_22%,rgba(6,182,212,0.34),transparent_30%),radial-gradient(circle_at_78%_18%,rgba(124,58,237,0.26),transparent_30%),radial-gradient(circle_at_50%_78%,rgba(47,154,134,0.3),transparent_38%)]" />
-      <div className="absolute inset-0 opacity-[0.16] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:52px_52px]" />
+      <div className="absolute inset-0 bg-[#050b12]" />
+      {SLIDES.map((slide, idx) => (
+        <div
+          key={slide.image}
+          className={`absolute inset-0 transition-opacity duration-1000 ease-out ${
+            idx === current ? 'opacity-100' : 'opacity-0'
+          }`}
+          aria-hidden="true"
+        >
+          <Image
+            src={slide.image}
+            alt={slide.imageAlt}
+            fill
+            priority={idx === 0}
+            sizes="100vw"
+            className="object-cover brightness-[0.58] contrast-[1.12] grayscale saturate-0"
+            style={{ objectPosition: slide.imagePosition }}
+          />
+        </div>
+      ))}
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,11,18,0.95)_0%,rgba(7,20,17,0.84)_47%,rgba(18,60,58,0.72)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(6,182,212,0.22)_0%,rgba(47,154,134,0.24)_48%,rgba(49,46,129,0.26)_100%)] mix-blend-screen" />
+      <div className="absolute inset-0 opacity-[0.13] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:52px_52px]" />
       <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#f7f9f8] to-transparent dark:from-[#050b12]" />
 
       <div className="relative z-10 mx-auto flex min-h-[680px] max-w-7xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6 lg:px-8">
