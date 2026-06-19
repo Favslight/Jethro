@@ -61,7 +61,8 @@ export const getDashboardCalendar = async (request: FastifyRequest, reply: Fasti
 
     // Fetch all active appointments in range
     const appointmentsRes = await query(
-      `SELECT a.id, a.booking_id, a.visitor_name, a.visitor_email, a.status, 
+      `SELECT a.id, a.booking_id, a.visitor_name, a.visitor_email, a.visitor_phone,
+              a.visitor_organization, a.message, a.status, 
               a.preferred_date, a.preferred_time_slot, 
               a.approved_date, a.approved_time_slot, 
               c.name as category_name
@@ -98,6 +99,9 @@ export const getDashboardCalendar = async (request: FastifyRequest, reply: Fasti
       bookingId: row.booking_id,
       visitorName: row.visitor_name,
       visitorEmail: row.visitor_email,
+      visitorPhone: row.visitor_phone,
+      visitorOrganization: row.visitor_organization,
+      message: row.message,
       status: row.status,
       date: formatDateOnly(row.status === 'PENDING' ? row.preferred_date : (row.approved_date || row.preferred_date)),
       timeSlot: row.status === 'PENDING' ? row.preferred_time_slot : (row.approved_time_slot || row.preferred_time_slot),

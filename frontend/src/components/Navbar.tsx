@@ -9,7 +9,6 @@ import ThemeToggle from './ThemeToggle';
 
 const navLinks = [
   { name: 'Home', href: '/' },
-  { name: 'About', href: '/about' },
   { name: 'Book', href: '/book' },
   { name: 'Track', href: '/track' },
 ];

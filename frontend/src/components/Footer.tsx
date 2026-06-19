@@ -59,12 +59,12 @@ export default function Footer() {
       <div className="bg-black/20 py-6 border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-center sm:text-left">
           <p className="text-slate-500 leading-relaxed">
-            &copy; {new Date().getFullYear()} Jethro Mark Da&apos;ar. All rights reserved. Authorized office staff may use the{' '}
+            &copy; {new Date().getFullYear()} Jethro Mark Da&apos;ar. All rights reserved. For authorized office use, continue to the{' '}
             <Link
               href="/admin/login"
-              className="text-slate-300 underline decoration-cyan-300/40 underline-offset-4 hover:text-cyan-200 transition-executive"
+              className="text-slate-500 transition-executive hover:text-cyan-200"
             >
-              secure administration portal
+              office workspace
             </Link>
             .
           </p>

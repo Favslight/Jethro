@@ -6,8 +6,332 @@ import { api } from '../../../lib/api';
 import { parseDateOnly, toDateKey } from '../../../lib/dates';
 import { 
   ChevronLeft, ChevronRight, Calendar as CalendarIcon, Clock, Lock, Unlock, 
-  Loader2, Inbox, CheckCircle, RefreshCw, AlertCircle 
+  Download, FileText, Loader2, RefreshCw
 } from 'lucide-react';
+
+type CalendarAppointment = {
+  id: string;
+  bookingId: string;
+  visitorName: string;
+  visitorEmail?: string | null;
+  visitorPhone?: string | null;
+  visitorOrganization?: string | null;
+  categoryName?: string | null;
+  message?: string | null;
+  status: string;
+  date: string;
+  timeSlot: string;
+};
+
+const valueOrDash = (value?: string | null) => {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : '-';
+};
+
+const buildExportTitle = (dateStr: string) =>
+  `Bookings for ${parseDateOnly(dateStr).toLocaleDateString('default', { dateStyle: 'full' })}`;
+
+const buildExportFileName = (dateStr: string, extension: 'pdf' | 'docx') =>
+  `jethro-bookings-${dateStr}.${extension}`;
+
+const getExportLines = (dateStr: string, bookings: CalendarAppointment[]) => {
+  const lines = [
+    'Jethro Mark Da\'ar - Booking Review',
+    buildExportTitle(dateStr),
+    `Generated: ${new Date().toLocaleString()}`,
+    `Total bookings: ${bookings.length}`,
+    '',
+  ];
+
+  bookings.forEach((booking, index) => {
+    lines.push(
+      `${index + 1}. ${booking.visitorName}`,
+      `Booking ID: ${booking.bookingId}`,
+      `Status: ${booking.status}`,
+      `Organization: ${valueOrDash(booking.visitorOrganization)}`,
+      `Email: ${valueOrDash(booking.visitorEmail)}`,
+      `Phone: ${valueOrDash(booking.visitorPhone)}`,
+      `Date: ${buildExportTitle(booking.date).replace('Bookings for ', '')}`,
+      `Time: ${booking.timeSlot}`,
+      `Purpose: ${valueOrDash(booking.categoryName)}`,
+      `Meeting details: ${valueOrDash(booking.message)}`,
+      ''
+    );
+  });
+
+  return lines;
+};
+
+const downloadBlob = (blob: Blob, filename: string) => {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+};
+
+const wrapText = (text: string, maxLength: number) => {
+  if (!text) return [''];
+  const words = text.split(/\s+/);
+  const lines: string[] = [];
+  let current = '';
+
+  words.forEach((word) => {
+    const next = current ? `${current} ${word}` : word;
+    if (next.length > maxLength && current) {
+      lines.push(current);
+      current = word;
+    } else {
+      current = next;
+    }
+  });
+
+  if (current) lines.push(current);
+  return lines;
+};
+
+const escapePdfText = (value: string) =>
+  value.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+
+const createPdfBlob = (dateStr: string, bookings: CalendarAppointment[]) => {
+  const pages: string[][] = [[]];
+  let y = 770;
+
+  const addLine = (line: string, size = 10) => {
+    if (y < 55) {
+      pages.push([]);
+      y = 770;
+    }
+
+    pages[pages.length - 1].push(
+      `BT /F1 ${size} Tf 50 ${y} Td (${escapePdfText(line)}) Tj ET`
+    );
+    y -= size + 7;
+  };
+
+  addLine('Jethro Mark Da\'ar - Booking Review', 16);
+  addLine(buildExportTitle(dateStr), 12);
+  addLine(`Generated: ${new Date().toLocaleString()}`, 9);
+  addLine(`Total bookings: ${bookings.length}`, 9);
+  addLine('', 8);
+
+  bookings.forEach((booking, index) => {
+    addLine(`${index + 1}. ${booking.visitorName}`, 12);
+    [
+      `Booking ID: ${booking.bookingId}`,
+      `Status: ${booking.status}`,
+      `Organization: ${valueOrDash(booking.visitorOrganization)}`,
+      `Email: ${valueOrDash(booking.visitorEmail)}`,
+      `Phone: ${valueOrDash(booking.visitorPhone)}`,
+      `Date: ${buildExportTitle(booking.date).replace('Bookings for ', '')}`,
+      `Time: ${booking.timeSlot}`,
+      `Purpose: ${valueOrDash(booking.categoryName)}`,
+      `Meeting details: ${valueOrDash(booking.message)}`,
+    ].forEach((line) => {
+      wrapText(line, 88).forEach((wrappedLine) => addLine(wrappedLine, 10));
+    });
+    addLine('', 8);
+  });
+
+  const objects: string[] = [];
+  const pageObjectIds: number[] = [];
+  const pageCount = pages.length;
+
+  objects.push('<< /Type /Catalog /Pages 2 0 R >>');
+  objects.push('');
+  objects.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+
+  pages.forEach((page) => {
+    const content = page.join('\n');
+    const contentObjectId = objects.length + 2;
+    const pageObjectId = objects.length + 1;
+    pageObjectIds.push(pageObjectId);
+    objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents ${contentObjectId} 0 R >>`);
+    objects.push(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
+  });
+
+  objects[1] = `<< /Type /Pages /Kids [${pageObjectIds.map((id) => `${id} 0 R`).join(' ')}] /Count ${pageCount} >>`;
+
+  let pdf = '%PDF-1.4\n';
+  const offsets: number[] = [0];
+  objects.forEach((object, index) => {
+    offsets.push(pdf.length);
+    pdf += `${index + 1} 0 obj\n${object}\nendobj\n`;
+  });
+
+  const xrefOffset = pdf.length;
+  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+  offsets.slice(1).forEach((offset) => {
+    pdf += `${String(offset).padStart(10, '0')} 00000 n \n`;
+  });
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+
+  return new Blob([pdf], { type: 'application/pdf' });
+};
+
+const xmlEscape = (value: string) =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+
+const paragraphXml = (text: string) =>
+  `<w:p><w:r><w:t xml:space="preserve">${xmlEscape(text)}</w:t></w:r></w:p>`;
+
+const crcTable = (() => {
+  const table = new Uint32Array(256);
+  for (let i = 0; i < 256; i += 1) {
+    let c = i;
+    for (let k = 0; k < 8; k += 1) {
+      c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    }
+    table[i] = c >>> 0;
+  }
+  return table;
+})();
+
+const crc32 = (bytes: Uint8Array) => {
+  let crc = 0xffffffff;
+  bytes.forEach((byte) => {
+    crc = crcTable[(crc ^ byte) & 0xff] ^ (crc >>> 8);
+  });
+  return (crc ^ 0xffffffff) >>> 0;
+};
+
+const dosDateTime = () => {
+  const now = new Date();
+  const time =
+    (now.getHours() << 11) |
+    (now.getMinutes() << 5) |
+    Math.floor(now.getSeconds() / 2);
+  const date =
+    ((now.getFullYear() - 1980) << 9) |
+    ((now.getMonth() + 1) << 5) |
+    now.getDate();
+  return { time, date };
+};
+
+const writeUInt16 = (view: DataView, offset: number, value: number) => {
+  view.setUint16(offset, value, true);
+};
+
+const writeUInt32 = (view: DataView, offset: number, value: number) => {
+  view.setUint32(offset, value, true);
+};
+
+const toBlobPart = (bytes: Uint8Array): ArrayBuffer =>
+  bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+
+const createZipBlob = (files: { name: string; content: string }[], type: string) => {
+  const encoder = new TextEncoder();
+  const localParts: Uint8Array[] = [];
+  const centralParts: Uint8Array[] = [];
+  const { time, date } = dosDateTime();
+  let offset = 0;
+
+  files.forEach((file) => {
+    const nameBytes = encoder.encode(file.name);
+    const data = encoder.encode(file.content);
+    const crc = crc32(data);
+
+    const localHeader = new Uint8Array(30 + nameBytes.length);
+    const localView = new DataView(localHeader.buffer);
+    writeUInt32(localView, 0, 0x04034b50);
+    writeUInt16(localView, 4, 20);
+    writeUInt16(localView, 6, 0);
+    writeUInt16(localView, 8, 0);
+    writeUInt16(localView, 10, time);
+    writeUInt16(localView, 12, date);
+    writeUInt32(localView, 14, crc);
+    writeUInt32(localView, 18, data.length);
+    writeUInt32(localView, 22, data.length);
+    writeUInt16(localView, 26, nameBytes.length);
+    writeUInt16(localView, 28, 0);
+    localHeader.set(nameBytes, 30);
+
+    localParts.push(localHeader, data);
+
+    const centralHeader = new Uint8Array(46 + nameBytes.length);
+    const centralView = new DataView(centralHeader.buffer);
+    writeUInt32(centralView, 0, 0x02014b50);
+    writeUInt16(centralView, 4, 20);
+    writeUInt16(centralView, 6, 20);
+    writeUInt16(centralView, 8, 0);
+    writeUInt16(centralView, 10, 0);
+    writeUInt16(centralView, 12, time);
+    writeUInt16(centralView, 14, date);
+    writeUInt32(centralView, 16, crc);
+    writeUInt32(centralView, 20, data.length);
+    writeUInt32(centralView, 24, data.length);
+    writeUInt16(centralView, 28, nameBytes.length);
+    writeUInt16(centralView, 30, 0);
+    writeUInt16(centralView, 32, 0);
+    writeUInt16(centralView, 34, 0);
+    writeUInt16(centralView, 36, 0);
+    writeUInt32(centralView, 38, 0);
+    writeUInt32(centralView, 42, offset);
+    centralHeader.set(nameBytes, 46);
+
+    centralParts.push(centralHeader);
+    offset += localHeader.length + data.length;
+  });
+
+  const centralSize = centralParts.reduce((sum, part) => sum + part.length, 0);
+  const endHeader = new Uint8Array(22);
+  const endView = new DataView(endHeader.buffer);
+  writeUInt32(endView, 0, 0x06054b50);
+  writeUInt16(endView, 4, 0);
+  writeUInt16(endView, 6, 0);
+  writeUInt16(endView, 8, files.length);
+  writeUInt16(endView, 10, files.length);
+  writeUInt32(endView, 12, centralSize);
+  writeUInt32(endView, 16, offset);
+  writeUInt16(endView, 20, 0);
+
+  return new Blob([...localParts, ...centralParts, endHeader].map(toBlobPart), { type });
+};
+
+const createDocxBlob = (dateStr: string, bookings: CalendarAppointment[]) => {
+  const body = getExportLines(dateStr, bookings).map(paragraphXml).join('');
+  const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    ${body}
+    <w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr>
+  </w:body>
+</w:document>`;
+
+  return createZipBlob(
+    [
+      {
+        name: '[Content_Types].xml',
+        content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+</Types>`,
+      },
+      {
+        name: '_rels/.rels',
+        content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`,
+      },
+      {
+        name: 'word/document.xml',
+        content: documentXml,
+      },
+    ],
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+  );
+};
 
 export default function AdminCalendarPage() {
   const [currentDate, setCurrentDate] = useState(new Date());
@@ -16,13 +340,13 @@ export default function AdminCalendarPage() {
   const [error, setError] = useState<string | null>(null);
 
   // Events from backend
-  const [appointments, setAppointments] = useState<any[]>([]);
+  const [appointments, setAppointments] = useState<CalendarAppointment[]>([]);
   const [blockedDates, setBlockedDates] = useState<any[]>([]);
   const [blockedSlots, setBlockedSlots] = useState<any[]>([]);
 
   // Selected Day Details
   const [selectedDateStr, setSelectedDateStr] = useState<string>('');
-  const [selectedDayEvents, setSelectedDayEvents] = useState<any[]>([]);
+  const [selectedDayEvents, setSelectedDayEvents] = useState<CalendarAppointment[]>([]);
   const [isDayBlocked, setIsDayBlocked] = useState(false);
   const [blockedDateId, setBlockedDateId] = useState<number | null>(null);
 
@@ -114,6 +438,22 @@ export default function AdminCalendarPage() {
     } finally {
       setRefreshing(false);
     }
+  };
+
+  const handleExportPdf = () => {
+    if (!selectedDateStr || selectedDayEvents.length === 0) return;
+    downloadBlob(
+      createPdfBlob(selectedDateStr, selectedDayEvents),
+      buildExportFileName(selectedDateStr, 'pdf')
+    );
+  };
+
+  const handleExportDocx = () => {
+    if (!selectedDateStr || selectedDayEvents.length === 0) return;
+    downloadBlob(
+      createDocxBlob(selectedDateStr, selectedDayEvents),
+      buildExportFileName(selectedDateStr, 'docx')
+    );
   };
 
   // Build Month Calendar Day Grid
@@ -324,7 +664,38 @@ export default function AdminCalendarPage() {
 
                 {/* Selected Day Bookings */}
                 <div className="space-y-3">
-                  <h4 className="text-xs uppercase font-mono tracking-widest text-gray-400 font-bold">Scheduled Meetings</h4>
+                  <div className="flex flex-col gap-3 border-t border-gray-100 pt-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h4 className="text-xs uppercase font-mono tracking-widest text-gray-400 font-bold">Scheduled Meetings</h4>
+                        <p className="mt-1 text-[10px] text-gray-400">
+                          Export selected-date requests before taking action.
+                        </p>
+                      </div>
+                      <div className="flex flex-shrink-0 gap-1.5">
+                        <button
+                          type="button"
+                          onClick={handleExportPdf}
+                          disabled={selectedDayEvents.length === 0}
+                          className="inline-flex h-8 items-center justify-center gap-1 rounded-sm border border-gray-200 bg-white px-2 text-[10px] font-bold uppercase tracking-wider text-navy-900 transition-executive hover:border-gold-500 disabled:cursor-not-allowed disabled:opacity-40"
+                          title="Download selected day as PDF"
+                        >
+                          <Download className="h-3.5 w-3.5" />
+                          PDF
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleExportDocx}
+                          disabled={selectedDayEvents.length === 0}
+                          className="inline-flex h-8 items-center justify-center gap-1 rounded-sm border border-gray-200 bg-white px-2 text-[10px] font-bold uppercase tracking-wider text-navy-900 transition-executive hover:border-gold-500 disabled:cursor-not-allowed disabled:opacity-40"
+                          title="Download selected day as DOCX"
+                        >
+                          <FileText className="h-3.5 w-3.5" />
+                          DOCX
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                   {selectedDayEvents.length === 0 ? (
                     <p className="text-xs text-gray-400 italic">No appointments scheduled for this date.</p>
                   ) : (
@@ -344,7 +715,8 @@ export default function AdminCalendarPage() {
                           </div>
                           <div className="text-xs">
                             <p className="font-bold text-navy-900">{app.visitorName}</p>
-                            <p className="text-[10px] text-gray-400">{app.categoryName}</p>
+                            <p className="text-[10px] text-gray-400">{valueOrDash(app.visitorOrganization)}</p>
+                            <p className="text-[10px] text-gray-400">{valueOrDash(app.categoryName)}</p>
                           </div>
                         </div>
                       ))}
