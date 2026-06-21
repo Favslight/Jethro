@@ -78,6 +78,13 @@ export default function AdminAppointmentDetailPage() {
     }
   }, [id]);
 
+  useEffect(() => {
+    if (activeTab !== 'reschedule' || !appointment) return;
+
+    setRescheduleDate(formatDateOnly(appointment.approved_date || appointment.preferred_date));
+    setRescheduleSlot(appointment.approved_time_slot || appointment.preferred_time_slot || '');
+  }, [activeTab, appointment]);
+
   // Actions handlers
   const handleApprove = async () => {
     setActionLoading(true);
@@ -425,47 +432,55 @@ export default function AdminAppointmentDetailPage() {
                         required
                         min={getMinDateString()}
                         value={rescheduleDate}
-                        onChange={(e) => {
-                          setRescheduleDate(e.target.value);
-                          setRescheduleSlot('');
-                        }}
+                        onChange={(e) => setRescheduleDate(e.target.value)}
                         className="w-full px-3 py-2 bg-slate-50 border border-gray-200 rounded-sm focus:outline-none focus:border-gold-500"
                       />
                     </div>
 
-                    {rescheduleDate && !isDateBlocked(rescheduleDate) && (
-                      <div className="space-y-1.5">
-                        <label className="font-bold uppercase tracking-wider text-navy-900">New Time Slot</label>
-                        <div className="grid grid-cols-2 gap-2">
-                          {STANDARD_TIME_SLOTS.map((slot) => {
-                            const blocked = isSlotBlocked(rescheduleDate, slot);
-                            const selected = rescheduleSlot === slot;
-                            return (
-                              <button
-                                key={slot}
-                                type="button"
-                                disabled={blocked}
-                                onClick={() => setRescheduleSlot(slot)}
-                                className={`py-1.5 px-2 border rounded-sm text-[10px] font-mono text-center transition-executive ${
-                                  blocked
-                                    ? 'bg-gray-150 border-gray-200 text-gray-400 line-through cursor-not-allowed'
-                                    : selected
-                                    ? 'bg-navy-900 border-navy-900 text-gold-500 font-bold'
-                                    : 'bg-white border-gray-200 text-navy-900 hover:border-gold-500'
-                                }`}
-                              >
-                                {slot.split(' - ')[0]}
-                              </button>
-                            );
-                          })}
-                        </div>
+                    <div className="space-y-1.5">
+                      <label className="font-bold uppercase tracking-wider text-navy-900">New Time</label>
+                      <div className="grid grid-cols-2 gap-2">
+                        {STANDARD_TIME_SLOTS.map((slot) => {
+                          const blocked = !rescheduleDate || isDateBlocked(rescheduleDate) || isSlotBlocked(rescheduleDate, slot);
+                          const selected = rescheduleSlot === slot;
+                          return (
+                            <button
+                              key={slot}
+                              type="button"
+                              disabled={blocked}
+                              onClick={() => setRescheduleSlot(slot)}
+                              className={`py-2 px-2 border rounded-sm text-[10px] font-mono text-center transition-executive ${
+                                blocked
+                                  ? 'bg-gray-150 border-gray-200 text-gray-400 line-through cursor-not-allowed'
+                                  : selected
+                                  ? 'bg-navy-900 border-navy-900 text-gold-500 font-bold'
+                                  : 'bg-white border-gray-200 text-navy-900 hover:border-gold-500'
+                              }`}
+                            >
+                              {slot}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      {!rescheduleDate && (
+                        <p className="text-[10px] text-gray-400">Choose a date to view its available times.</p>
+                      )}
+                      {rescheduleDate && isDateBlocked(rescheduleDate) && (
+                        <p className="text-[10px] font-semibold text-rose-600">This date is unavailable. Choose another date to select a time.</p>
+                      )}
+                    </div>
+
+                    {rescheduleDate && rescheduleSlot && !isDateBlocked(rescheduleDate) && !isSlotBlocked(rescheduleDate, rescheduleSlot) && (
+                      <div className="flex items-center gap-2 rounded-sm border border-blue-100 bg-blue-50/50 p-3 text-blue-800">
+                        <Clock className="h-4 w-4 shrink-0" />
+                        <p><span className="font-bold">New schedule:</span> {formatDateOnly(rescheduleDate)} at {rescheduleSlot}</p>
                       </div>
                     )}
                   </div>
 
                   <button
                     type="submit"
-                    disabled={actionLoading || !rescheduleDate || !rescheduleSlot}
+                    disabled={actionLoading || !rescheduleDate || !rescheduleSlot || isDateBlocked(rescheduleDate) || isSlotBlocked(rescheduleDate, rescheduleSlot)}
                     className="w-full inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-950 text-white font-bold text-xs uppercase tracking-widest py-3 rounded-sm border border-gold-500/25 transition-executive disabled:bg-gray-100 disabled:text-gray-400 disabled:border-transparent"
                   >
                     {actionLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Reschedule & Notify'}
