@@ -11,6 +11,7 @@ import authRoutes from './modules/auth/auth.routes';
 import { publicAppointmentsRoutes, adminAppointmentsRoutes } from './modules/appointments/appointments.routes';
 import { publicAvailabilityRoutes, adminAvailabilityRoutes } from './modules/availability/availability.routes';
 import dashboardRoutes from './modules/dashboard/dashboard.routes';
+import { adminSocialsRoutes, publicSocialsRoutes } from './modules/socials/socials.routes';
 
 export const buildApp = (): FastifyInstance => {
   const app = fastify({
@@ -79,7 +80,9 @@ export const buildApp = (): FastifyInstance => {
   app.register(publicAppointmentsRoutes, { prefix: '/api/appointments' });
   app.register(adminAppointmentsRoutes, { prefix: '/api/admin/appointments' });
   app.register(publicAvailabilityRoutes, { prefix: '/api/availability' });
+  app.register(publicSocialsRoutes, { prefix: '/api/socials' });
   app.register(adminAvailabilityRoutes, { prefix: '/api/admin' });
+  app.register(adminSocialsRoutes, { prefix: '/api/admin/socials' });
   app.register(dashboardRoutes, { prefix: '/api/admin/dashboard' });
 
   // Health check endpoint

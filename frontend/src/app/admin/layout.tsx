@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { api } from '../../lib/api';
-import { LayoutDashboard, Calendar, Users, Clock, LogOut, Loader2, Menu, X, Mail, ShieldCheck } from 'lucide-react';
+import { LayoutDashboard, Calendar, Users, Clock, LogOut, Loader2, Menu, X, Mail, ShieldCheck, Share2 } from 'lucide-react';
 import ThemeToggle from '../../components/ThemeToggle';
 
 export default function AdminLayout({
@@ -61,6 +61,7 @@ export default function AdminLayout({
     { name: 'Appointments', href: '/admin/appointments', icon: Users },
     { name: 'Calendar View', href: '/admin/calendar', icon: Calendar },
     { name: 'Schedule Blocks', href: '/admin/availability', icon: Clock },
+    { name: 'Social Links', href: '/admin/socials', icon: Share2 },
     { name: 'Email Logs', href: '/admin/email-logs', icon: Mail },
     { name: 'Audit Logs', href: '/admin/audit-logs', icon: ShieldCheck },
   ];

@@ -66,6 +66,7 @@ const request = async <T = any>(
 export const api = {
   // Public
   getAvailability: () => request('/api/availability', { method: 'GET' }),
+  getSocialLinks: () => request('/api/socials', { method: 'GET' }),
   
   createBooking: (data: {
     visitor_name: string;
@@ -203,5 +204,13 @@ export const api = {
   getEmailLogs: () => request('/api/admin/dashboard/email-logs', { method: 'GET' }),
 
   getAuditLogs: () => request('/api/admin/dashboard/audit-logs', { method: 'GET' }),
+
+  getAdminSocialLinks: () => request('/api/admin/socials', { method: 'GET' }),
+
+  updateAdminSocialLinks: (links: Array<{ platform: string; url: string; is_active: boolean }>) =>
+    request('/api/admin/socials', {
+      method: 'PATCH',
+      body: JSON.stringify({ links }),
+    }),
 };
 export type { ApiError };

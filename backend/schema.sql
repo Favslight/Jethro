@@ -89,6 +89,22 @@ CREATE TABLE audit_logs (
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
+-- 9. Social Links (Public profile links managed by admin)
+CREATE TABLE social_links (
+    platform VARCHAR(30) PRIMARY KEY,
+    url TEXT NOT NULL DEFAULT '',
+    is_active BOOLEAN DEFAULT TRUE NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO social_links (platform, url, is_active)
+VALUES
+    ('facebook', '', TRUE),
+    ('instagram', '', TRUE),
+    ('x', '', TRUE),
+    ('tiktok', '', TRUE)
+ON CONFLICT (platform) DO NOTHING;
+
 -- Indexes for fast queries
 CREATE INDEX idx_appointments_booking_id ON appointments(booking_id);
 CREATE INDEX idx_appointments_visitor_email ON appointments(visitor_email);
